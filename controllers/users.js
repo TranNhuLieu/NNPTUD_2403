@@ -84,8 +84,20 @@ module.exports = {
             const users = [];
             worksheet.eachRow((row, rowNumber) => {
                 if (rowNumber > 1) { // Skip header
-                    const username = row.getCell(1).value;
-                    const email = row.getCell(2).value;
+                    let usernameVal = row.getCell(1).value;
+                    let emailVal = row.getCell(2).value;
+
+                    // Handle formula cells: ExcelJS returns { formula, result } for formula-based cells
+                    if (usernameVal && typeof usernameVal === 'object' && usernameVal.result !== undefined) {
+                        usernameVal = usernameVal.result;
+                    }
+                    if (emailVal && typeof emailVal === 'object' && emailVal.result !== undefined) {
+                        emailVal = emailVal.result;
+                    }
+
+                    const username = usernameVal ? String(usernameVal).trim() : null;
+                    const email = emailVal ? String(emailVal).trim() : null;
+
                     if (username && email) {
                         users.push({ username, email });
                     }

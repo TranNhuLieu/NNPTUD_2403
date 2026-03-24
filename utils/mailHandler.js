@@ -6,19 +6,19 @@ const transporter = nodemailer.createTransport({
     port: 25,
     secure: false, // Use true for port 465, false for port 587
     auth: {
-        user: "",
-        pass: "",
+        user: "3bf587214ca310",
+        pass: "ca913997b48204",
     },
 });
 
 module.exports = {
-    sendMail: async (to,url) => {
+    sendMail: async (to, url) => {
         const info = await transporter.sendMail({
             from: 'Admin@hahah.com',
             to: to,
             subject: "request resetpassword email",
             text: "click vao day de reset", // Plain-text version of the message
-            html: "click vao <a href="+url+">day</a> de reset", // HTML version of the message
+            html: "click vao <a href=" + url + ">day</a> de reset", // HTML version of the message
         });
 
         console.log("Message sent:", info.messageId);
