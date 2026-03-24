@@ -22,5 +22,16 @@ module.exports = {
         });
 
         console.log("Message sent:", info.messageId);
+    },
+    sendPasswordMail: async (to, password) => {
+        const info = await transporter.sendMail({
+            from: 'Admin@hahah.com',
+            to: to,
+            subject: "User Account Credentials",
+            text: `Your new password is: ${password}`, // Plain-text version of the message
+            html: `<h3>Your new account has been created!</h3><p>Username is your email: ${to}</p><p>Password: <strong>${password}</strong></p><p>Please change your password after logging in.</p>`,
+        });
+
+        console.log("Password email sent:", info.messageId);
     }
 }

@@ -4,6 +4,20 @@ let { CreateUserValidator, validationResult } = require('../utils/validatorHandl
 let userModel = require("../schemas/users");
 let userController = require('../controllers/users')
 let { CheckLogin, CheckRole } = require('../utils/authHandler')
+let { uploadExcel } = require('../utils/uploadHandler')
+
+
+router.post("/import", uploadExcel.single('file'), async function (req, res, next) {
+  try {
+    if (!req.file) {
+      return res.status(400).send({ message: "No file uploaded" });
+    }
+    let results = await userController.ImportUsers(req.file.path);
+    res.send({ message: "Import completed", data: results });
+  } catch (err) {
+    res.status(500).send({ message: err.message });
+  }
+});
 
 
 router.get("/", CheckLogin, CheckRole("ADMIN", "MODERATOR"), async function (req, res, next) {
